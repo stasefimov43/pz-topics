@@ -1,0 +1,40 @@
+:root { color-scheme: light; color: #242820; background: #fcfbf7; font: 17px/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 52rem; margin: auto; padding: 2rem clamp(1.05rem, 4vw, 2.8rem) 3rem; }
+h1, h2, h3 { line-height: 1.24; text-wrap: pretty; }
+h1 { margin: 0 0 .8rem; font: 600 clamp(1.8rem, 4.5vw, 2.65rem)/1.16 Georgia, serif; }
+h2 { font-size: 1.32rem; margin: 1.6rem 0 .7rem; }
+h3 { font-size: 1.07rem; margin: .25rem 0 .35rem; }
+p { margin: .45rem 0 .8rem; }
+a { color: #245c47; text-decoration-thickness: .075em; text-underline-offset: .17em; }
+a:hover { color: #173a2d; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #12634b; outline-offset: 3px; }
+[id] { scroll-margin-top: 1rem; }
+a:target, section:target > h3, blockquote p:target { background: #f1e8c9; }
+.intro { max-width: 43rem; }
+.trail, .jump, .turn { margin: .4rem 0 1.2rem; }
+.trail { color: #59645b; font-size: .9rem; }
+.rubrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
+.rubric { border-top: 1px solid #d5dacd; padding-top: .55rem; }
+ul { padding-left: 1.27rem; margin: .4rem 0 1rem; }
+li { margin: .27rem 0; }
+.rubric ul { margin: 0; }
+.questions li, .sources li { margin-bottom: .65rem; }
+.sources { list-style: none; padding: 0; }
+.sources li { padding: .65rem 0 .8rem; border-bottom: 1px solid #d5dacd; }
+.sources li p { margin: .25rem 0; }
+.address { display: block; color: #51594f; font: .78rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+.addresses { list-style: none; padding: 0; }
+.addresses li { margin: .5rem 0; }
+.note { color: #435044; font-size: .94rem; }
+.pages { font-size: .88rem; }
+.pages [aria-current="page"] { font-weight: 650; color: #242820; }
+blockquote { margin: 1.1rem 0 1.4rem; }
+blockquote p { margin: 0 0 .85rem; font: 1.12rem/1.65 Georgia, serif; overflow-wrap: anywhere; }
+blockquote p span { white-space: pre-wrap; }
+.verse { font: 650 .77em/1 system-ui, sans-serif; padding-right: .18rem; }
+footer { margin-top: 1.7rem; padding-top: .9rem; border-top: 1px solid #cbd2c5; }
+footer h2 { margin-top: .2rem; }
+@media (max-width: 38rem) { .rubrics { grid-template-columns: minmax(0, 1fr); } main { padding-top: 1.25rem; } }
+@media print { :root { background: white; color: black; } main { max-width: none; padding: 0; } .trail, .jump, .turn { display: none; } a { color: inherit; } }
