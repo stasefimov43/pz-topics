@@ -1,0 +1,52 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/workflows/publish-pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the public site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/texts
+          git archive HEAD | tar -x -C _site
+          rm -f _site/free-test/pz-texts.zip
+          unzip -q free-test/pz-texts.zip -d _site/texts
+          test -s _site/index.html
+          test -s _site/texts/index.html
+          test -s _site/texts/vadim.html
+          test -s _site/texts/exam.html
+          test "$(find _site/texts -maxdepth 1 -type f -name 'PZ_n_*.html' | wc -l)" -eq 973
+          test "$(find _site/texts -maxdepth 1 -type f -name 'I*.html' | wc -l)" -eq 92
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
